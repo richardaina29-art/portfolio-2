@@ -1,3 +1,5 @@
+document.documentElement.classList.add("js");
+
 const profileLinks = {
   email: "richardainaa@gmail.com",
   whatsapp: "+2349063823769",
@@ -8,11 +10,58 @@ const profileLinks = {
 
 const socialUrls = {
   email: (value) => `mailto:${value}`,
-  whatsapp: (value) => `https://wa.me/+2349063823769/${value.replace(/\D/g, "")}`,
-  github: (value) => `https://github.com/richardaina29-art/${value}`,
-  linkedin: (value) => `https://www.linkedin.com/in/richard-aina-642799446/${value}`,
-  instagram: (value) => `https://www.instagram.com/richardaina_1?gwpx=a3FjYTkzcGlvdzI2/${value}`
+  whatsapp: (value) => `https://wa.me/${value.replace(/\D/g, "")}`,
+  github: (value) => `https://github.com/${value}`,
+  linkedin: (value) => `https://www.linkedin.com/in/${value}`,
+  instagram: (value) => `https://www.instagram.com/${value}`
 };
+
+const themeToggle = document.querySelector(".theme-toggle");
+const currentTheme = document.documentElement.dataset.theme || "light";
+document.body.dataset.theme = currentTheme;
+const themeColor = document.querySelector('meta[name="theme-color"]');
+
+if (themeColor) {
+  themeColor.content = currentTheme === "dark" ? "#111b26" : "#f8fafc";
+}
+
+if (themeToggle) {
+  const updateThemeButton = (theme) => {
+    const isDark = theme === "dark";
+    themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+  };
+
+  updateThemeButton(currentTheme);
+  themeToggle.addEventListener("click", () => {
+    const nextTheme = document.body.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = nextTheme;
+    document.body.dataset.theme = nextTheme;
+    if (themeColor) themeColor.content = nextTheme === "dark" ? "#111b26" : "#f8fafc";
+    updateThemeButton(nextTheme);
+
+    try {
+      localStorage.setItem("portfolio-theme", nextTheme);
+    } catch (error) {
+      console.error("Unable to save the selected theme.", error);
+    }
+  });
+}
+
+const revealElements = document.querySelectorAll("[data-reveal]");
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12 });
+
+  revealElements.forEach((element) => revealObserver.observe(element));
+} else {
+  revealElements.forEach((element) => element.classList.add("is-visible"));
+}
 
 document.querySelectorAll("[data-year]").forEach((element) => {
   element.textContent = new Date().getFullYear();

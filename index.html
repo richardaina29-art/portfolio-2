@@ -3,14 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111b26">
+  <meta name="theme-color" content="#f8fafc">
   <meta name="description" content="The portfolio of a web developer creating thoughtful, modern digital experiences.">
   <title>Richard Aina | Web Developer</title>
   <link rel="icon" type="image/png" href="assets/images/file_00000000e5588210a7727cc352d889c4.png">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("portfolio-theme");
+      document.documentElement.dataset.theme = savedTheme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch {
+      document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+  </script>
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/main.js" defer></script>
 </head>
 <body>
+  <script>document.body.dataset.theme = document.documentElement.dataset.theme;</script>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <nav class="nav-shell container" aria-label="Main navigation">
@@ -27,6 +36,10 @@
         <a class="nav-link" href="pages/contact.html">Contact</a>
         <a class="nav-cta" href="pages/cv.html">My CV <span aria-hidden="true">↗</span></a>
       </div>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"></path></svg>
+      </button>
     </nav>
   </header>
 
@@ -51,7 +64,7 @@
       <a class="scroll-cue" href="#intro"><span class="scroll-cue-line"></span> SCROLL TO EXPLORE</a>
     </section>
 
-    <section class="section container intro-section" id="intro">
+    <section class="section container intro-section" id="intro" data-reveal>
       <div class="section-heading">
         <p class="eyebrow">A LITTLE ABOUT ME</p>
         <h2>Good websites do more<br>than <span class="text-gradient">look good.</span></h2>
@@ -62,19 +75,23 @@
       </div>
     </section>
 
-    <section class="section skills-band">
+    <section class="section skills-band" data-reveal>
       <div class="container">
         <div class="section-topline">
           <div><p class="eyebrow">MY TOOLKIT</p><h2>Things I love to <span class="text-gradient">build with.</span></h2></div>
           <a class="text-link" href="pages/about.html#skills">See all skills <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="tool-chips" aria-label="Web development skills">
-          <span>HTML &amp; CSS</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>Tailwind CSS</span><span>Node.js</span><span>Git &amp; GitHub</span><span>Figma</span><span>Responsive design</span><span>Accessibility</span>
+        <div class="tool-chips" aria-label="Technologies and design tools">
+          <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React.js</span><span>Responsive Web Design</span><span>UI/UX Design</span><span>Graphics Design</span>
+        </div>
+        <div class="design-tools" aria-label="Design tools">
+          <div class="design-tool"><svg class="figma-icon" viewBox="0 0 38 57" role="img" aria-label="Figma"><path fill="#f24e1e" d="M19 28.5V14h-7.25a7.25 7.25 0 1 0 0 14.5H19Z"/><path fill="#ff7262" d="M19 14V0h-7.25a7.25 7.25 0 1 0 0 14H19Z"/><path fill="#a259ff" d="M11.75 28.5a7.25 7.25 0 1 0 7.25 7.25V28.5h-7.25Z"/><path fill="#1abcfe" d="M19 28.5v14.5a7.25 7.25 0 1 0 7.25-7.25A7.25 7.25 0 0 0 19 28.5Z"/><path fill="#0acf83" d="M19 14h7.25a7.25 7.25 0 1 1-7.25 7.25V14Z"/></svg><span><strong>Figma</strong><small>UI/UX &amp; visual design</small></span></div>
+          <div class="design-tool"><svg class="canva-icon" viewBox="0 0 48 48" role="img" aria-label="Canva"><circle cx="24" cy="24" r="22" fill="#17c6c6"/><path d="M31.8 30.1c-1.5 2-3.6 3.3-6.2 3.3-4.1 0-6.8-3.1-6.8-7.4 0-5.3 3.7-10.2 8.4-10.2 2 0 3.2 1 3.2 2.4 0 1.1-.8 2-1.9 2-.9 0-1.5-.6-1.5-1.4 0-.7.4-1.2.9-1.5-.3-.1-.6-.1-.9-.1-3 0-5.5 4-5.5 8.7 0 3.3 1.6 5.4 4.3 5.4 1.8 0 3.4-.9 4.7-2.6l1.3 1.4Z" fill="#fff"/><path d="M31.6 29.5c2-3 3.9-7.3 5.2-11.8l2.4.4c-1.7 4.9-4.2 9.7-7.1 13.1l-.5-1.7Z" fill="#fff"/></svg><span><strong>Canva</strong><small>Visual content &amp; planning</small></span></div>
         </div>
       </div>
     </section>
 
-    <section class="section container featured-section">
+    <section class="section container featured-section" data-reveal>
       <div class="section-topline">
         <div><p class="eyebrow">SELECTED WORK</p><h2>Made with care.<br><span class="text-gradient">Built to be useful.</span></h2></div>
         <a class="text-link" href="pages/projects.html">View all projects <span aria-hidden="true">↗</span></a>
@@ -86,7 +103,7 @@
       <p class="project-note">This project card is a placeholder—swap in a real project when you’re ready.</p>
     </section>
 
-    <section class="cta-section">
+    <section class="cta-section" data-reveal>
       <div class="container cta-inner glass-panel">
         <div><p class="eyebrow">HAVE A GOOD ONE IN MIND?</p><h2>Let’s make something<br><span class="text-gradient">worth visiting.</span></h2></div>
         <a class="button button-primary" href="pages/contact.html">Get in touch <span aria-hidden="true">↗</span></a>
