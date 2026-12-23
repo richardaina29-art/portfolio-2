@@ -10,9 +10,9 @@
   <script>
     try {
       const savedTheme = localStorage.getItem("portfolio-theme");
-      document.documentElement.dataset.theme = savedTheme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = savedTheme || "light";
     } catch {
-      document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = "light";
     }
   </script>
   <link rel="stylesheet" href="../assets/css/style.css">
@@ -38,7 +38,6 @@
         <a class="contact-card glass-panel" data-social="email" href="mailto:hello@example.com"><span class="contact-icon" aria-hidden="true">✉</span><span><small>DROP ME AN EMAIL</small><strong data-contact-label="email">hello@example.com</strong></span><span class="round-arrow" aria-hidden="true">↗</span></a>
         <a class="contact-card glass-panel" data-social="whatsapp" href="https://wa.me/0000000000" target="_blank" rel="noreferrer"><span class="contact-icon" aria-hidden="true">◉</span><span><small>MESSAGE ME ON WHATSAPP</small><strong>Let’s chat</strong></span><span class="round-arrow" aria-hidden="true">↗</span></a>
         <a class="contact-card glass-panel" data-social="linkedin" href="https://linkedin.com/" target="_blank" rel="noreferrer"><span class="contact-icon" aria-hidden="true">in</span><span><small>CONNECT ON LINKEDIN</small><strong>Find me there</strong></span><span class="round-arrow" aria-hidden="true">↗</span></a>
-        <p class="project-note">Update your email and social handles in <code>assets/js/main.js</code>.</p>
       </div>
       <form class="contact-form glass-panel" id="contact-form">
         <p class="eyebrow">SEND A QUICK NOTE</p>
