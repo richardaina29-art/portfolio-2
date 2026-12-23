@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8fafc">
-  <meta name="description" content="A selection of web projects by Richard Aina.">
+  <meta name="description" content="Projects and creative work by Richard Aina.">
   <title>Projects | Richard Aina</title>
   <link rel="icon" type="image/png" href="../assets/images/file_00000000e5588210a7727cc352d889c4.png">
   <script>
     try {
       const savedTheme = localStorage.getItem("portfolio-theme");
-      document.documentElement.dataset.theme = savedTheme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = savedTheme || "light";
     } catch {
-      document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = "light";
     }
   </script>
   <link rel="stylesheet" href="../assets/css/style.css">
@@ -31,26 +31,16 @@
     <section class="page-hero container">
       <p class="eyebrow"><span class="status-dot"></span> THE WORK SO FAR</p>
       <h1>Ideas made<br><span class="text-gradient">into experiences.</span></h1>
-      <p class="page-lead">A growing collection of things I’ve built, learned from, and enjoyed making. Your real projects can take these featured spots.</p>
+      <p class="page-lead">I’m preparing a selection of work to share here. For now, you can get in touch to start a conversation.</p>
     </section>
-    <section class="section container projects-grid" data-reveal>
-      <article class="project-card">
-        <div class="project-art art-blue"><span class="art-orbit orbit-one"></span><span class="art-window"><i></i><i></i><i></i><b>PROJECT ONE</b><small>A clean, friendly web experience.</small></span></div>
-        <div class="project-info"><div><p class="eyebrow">WEB DESIGN · FRONT-END</p><h2>Your project title</h2><p>Replace this with a short description of the problem, your approach, and what you built.</p></div><a class="round-arrow" href="contact.html" aria-label="Ask about this project">↗</a></div>
-        <div class="skill-tags"><span>React.js</span><span>CSS</span><span>JavaScript</span></div>
-      </article>
-      <article class="project-card">
-        <div class="project-art art-lilac"><span class="art-orbit orbit-two"></span><span class="art-window art-window-tall"><i></i><i></i><i></i><b>PROJECT TWO</b><small>Made to feel simple and clear.</small></span></div>
-        <div class="project-info"><div><p class="eyebrow">RESPONSIVE DESIGN · UI</p><h2>Your project title</h2><p>Share what makes this project special and the tools you used to bring it to life.</p></div><a class="round-arrow" href="contact.html" aria-label="Ask about this project">↗</a></div>
-        <div class="skill-tags"><span>React.js</span><span>CSS</span><span>JavaScript</span></div>
-      </article>
-      <article class="project-card">
-        <div class="project-art art-mint"><span class="art-orbit orbit-three"></span><span class="art-window"><i></i><i></i><i></i><b>PROJECT THREE</b><small>Thoughtful details, useful features.</small></span></div>
-        <div class="project-info"><div><p class="eyebrow">WEB APP · ACCESSIBILITY</p><h2>Your project title</h2><p>Add a third project, a link to its live demo, and a note about your contribution.</p></div><a class="round-arrow" href="contact.html" aria-label="Ask about this project">↗</a></div>
-        <div class="skill-tags"><span>HTML</span><span>CSS</span><span>Accessibility</span></div>
-      </article>
+    <section class="section container projects-empty" data-reveal aria-labelledby="projects-empty-title">
+      <div class="projects-empty-mark" aria-hidden="true">RA.</div>
+      <p class="eyebrow">PORTFOLIO IN PROGRESS</p>
+      <h2 id="projects-empty-title">Good work takes<br><span class="text-gradient">time to get ready.</span></h2>
+      <p>I’ll share selected projects here when they’re ready.</p>
+      <a class="button button-primary" href="contact.html">Get in touch <span aria-hidden="true">↗</span></a>
     </section>
-    <section class="cta-section" data-reveal><div class="container cta-inner glass-panel"><div><p class="eyebrow">MORE TO COME</p><h2>Have an idea<br><span class="text-gradient">to build together?</span></h2></div><a class="button button-primary" href="contact.html">Let’s talk <span aria-hidden="true">↗</span></a><span class="cta-sparkle" aria-hidden="true">✳</span></div></section>
+    <section class="cta-section" data-reveal><div class="container cta-inner glass-panel"><div><p class="eyebrow">MORE TO COME</p><h2>Have an idea<br><span class="text-gradient">to build together?</span></h2></div><a class="button button-primary" href="contact.html">Let’s talk <span aria-hidden="true">↗</span></a></div></section>
   </main>
   <footer class="site-footer"><div class="container footer-main"><div class="footer-brand-block"><a class="brand" href="../index.html"><span class="brand-mark">RA.</span><span class="brand-name">Richard Aina<span class="brand-dot">.</span></span></a><p>Thoughtful websites for a more connected world.</p></div><div class="footer-right"><p>FIND ME AROUND THE WEB</p><div class="social-links">
     <a data-social="github" href="https://github.com/richardaina29-art" aria-label="GitHub" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.61 1.21 3.25.93.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.14a10.7 10.7 0 0 1 5.6 0c2.14-1.44 3.08-1.14 3.08-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.1 5.53.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg></a>
